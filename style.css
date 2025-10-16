@@ -1,0 +1,131 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif; 
+  background: linear-gradient(to bottom, #ff5d93, #d8ffe8);  
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  padding: 55px; 
+} 
+
+.card {
+  background: white;
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-top: 15px;
+  width: 350px; 
+}
+
+.bear {
+  position: relative;
+  width: 220px;
+  margin: 0 auto; 
+  transform: translateY(20px); 
+  z-index: 3;
+}
+
+.bear-body {
+  width: 100%;
+}
+
+.bear-eyes {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  width: 60%;
+  transform: translate(-50%, 0);
+  transition: transform 0.1s ease-out;
+}
+
+
+.bear:hover .bear-eyes {
+  transform: translateX(-50%) rotate(5deg);
+}
+
+h2 {
+  color: #ff4d88;
+  font-weight: 600;
+}
+
+.user-box {
+  background: #f4f4f4;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+button {
+  background: #b4f1b4;
+  font-family: Poppins;
+  font-weight: 700;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:active {
+  background: #9ce39c;
+  transform: scale(0.97);
+}
+
+.bg-transition {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #ff5d93, #d8ffe8);
+  background-size: 200% 200%;
+  z-index: 1;
+  transition: background 1s ease;
+}  
+
+.bg-transition.active {
+  animation: fadeGradient 1s ease-in-out 1 alternate;
+}
+
+@keyframes fadeGradient {
+  30% {
+    background: linear-gradient(45deg, #ff7ca7, #ff5d93); 
+  }
+  100% {
+    background: linear-gradient(45deg, #d8ffe8, #ff5d93);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .bear {
+    width: 170px;
+    margin-bottom: 15px;
+  }
+
+  .card {
+    width: 85%;
+    /* margin-top: 25px; */
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .user-box {
+    font-size: 16px;
+  }
+}
